@@ -4,6 +4,30 @@ Computational contract intelligence. Compare explicit clause records and follow 
 
 An independent experimental CodeCounsel engineering tool written in [Blood](https://github.com/anomalyco/blood). No LLM, external API, database or network connection is required for analysis.
 
+
+## v0.3.0 workflow
+
+Mutual unique best lexical alignment candidates (including renumbered clauses); original/changed text pairs; exact literal playbook checks; original dependency-impact report. It is not semantic alignment or a legal-risk score. Ambiguous matches remain unmatched. The adapter `scripts/codecounsel_pipeline.py` can run all six native tools from trusted server configuration without network access. Existing client applications must invoke this adapter only after their own tenant policy gates; it is not automatically enabled in ClausePilot.
+
+```sh
+blood build -o bloodcontract
+./bloodcontract pro examples/pro.json
+python3 scripts/local_ui.py ./bloodcontract
+```
+
+The browser UI binds only to 127.0.0.1, defaults to port 8765, and keeps the exact JSON text including 64-bit integers. It is intentionally a local review interface, not a hosted multi-tenant service. The native MCP server also exposes `pro`; existing `analyze` and `advanced` remain compatible.
+
+### WebAssembly (WASI)
+
+```sh
+blood build bloodcontract.wasm.main --target wasm32-wasip1 -o bloodcontract.wasm
+node --no-warnings scripts/wasi_run.mjs bloodcontract.wasm < examples/pro.json
+```
+
+The stdio-only WASI entry executes the same pure `pro` logic; external file and network adapters remain native/local. Requires a matching wasm-ld and Node.js with WASI support. It is not a browser-native WebAssembly UI.
+
+**Limits:** Use structured clauses and literal policy checks. Text-token similarity is not evidence of legal equivalence; no generalized contract exposure or negotiated Track Changes generation.
+
 ## Implemented in v0.1.0
 - Clause graph from explicit references
 - Structural clause diff (added, removed, modified)
@@ -15,7 +39,7 @@ An independent experimental CodeCounsel engineering tool written in [Blood](http
 
 Numbered plain-text clause parsing; explicit clause graph/diff/impact; protected changes; candidate obligations, exceptions/conditions, precedence; unused discovered definitions.
 
-Every tool now provides local MCP stdio transport using upstream Blood MCP packages, with two available tools: `analyze` and `advanced`.
+The local MCP stdio transport uses upstream Blood MCP packages. The original workflows are `analyze` and `advanced`; v0.3 adds `pro`.
 
 Supply before_text and after_text (one numbered clause per line, continuations retained) and protected_ids. Extract DOCX/PDF using BloodDocument first; a cross-tool integration script is provided.
 
@@ -32,7 +56,7 @@ MCP client configuration (set the path to your built binary):
 {"mcpServers": {"bloodcontract": {"command": "/absolute/path/bloodcontract", "args": ["mcp"]}}}
 ```
 
-Both MCP tools accept one `payload` field containing a JSON-encoded domain input. The resulting text is JSON. See `examples/input.json` and `examples/advanced.json`; use the matching golden reports to verify output.
+MCP tools accept one `payload` field containing a JSON-encoded domain input. The resulting text is JSON. See `examples/input.json` and `examples/advanced.json`; use the matching golden reports to verify output.
 
 **Scope:** Numbered text and exact IDs are not general clause alignment or legal interpretation; definition/reference discovery and candidate labels are heuristic. It does not yet calculate contractual financial exposure, simulate legal outcomes, or identify every drafting defect.
 

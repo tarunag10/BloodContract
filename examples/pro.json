@@ -1,0 +1,42 @@
+{
+  "before": [
+    {
+      "id": "1",
+      "text": "Buyer must pay the agreed price",
+      "references": [],
+      "defines": [],
+      "uses": []
+    },
+    {
+      "id": "2",
+      "text": "Liability capped at GBP 100000",
+      "references": [],
+      "defines": [],
+      "uses": []
+    }
+  ],
+  "after": [
+    {
+      "id": "9",
+      "text": "Buyer must pay the agreed price",
+      "references": [],
+      "defines": [],
+      "uses": []
+    },
+    {
+      "id": "2",
+      "text": "Liability capped at GBP 50000",
+      "references": [],
+      "defines": [],
+      "uses": []
+    }
+  ],
+  "playbook": [
+    {
+      "id": "cap",
+      "clause_id": "2",
+      "literal": "100000",
+      "required": true
+    }
+  ]
+}

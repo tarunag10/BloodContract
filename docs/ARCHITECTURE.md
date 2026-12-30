@@ -23,3 +23,9 @@ The initial algorithms favour simple auditable comparisons. Pairwise scans and r
 - `package.lock`: release-pinned Blood library sources.
 
 Numbered text and exact IDs are not general clause alignment or legal interpretation; definition/reference discovery and candidate labels are heuristic. It does not yet calculate contractual financial exposure, simulate legal outcomes, or identify every drafting defect.
+
+## v0.3 architecture
+
+Mutual unique best lexical alignment candidates (including renumbered clauses); original/changed text pairs; exact literal playbook checks; original dependency-impact report. It is not semantic alignment or a legal-risk score. Ambiguous matches remain unmatched. The adapter `scripts/codecounsel_pipeline.py` can run all six native tools from trusted server configuration without network access. Existing client applications must invoke this adapter only after their own tenant policy gates; it is not automatically enabled in ClausePilot.
+
+Use structured clauses and literal policy checks. Text-token similarity is not evidence of legal equivalence; no generalized contract exposure or negotiated Track Changes generation.

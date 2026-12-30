@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BloodContract pro input",
+  "description": "Structural example schema; engine performs domain validation and limits.",
+  "type": "object",
+  "properties": {
+    "before": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "references": {
+            "type": "array",
+            "items": {}
+          },
+          "defines": {
+            "type": "array",
+            "items": {}
+          },
+          "uses": {
+            "type": "array",
+            "items": {}
+          }
+        },
+        "required": [
+          "id",
+          "text",
+          "references",
+          "defines",
+          "uses"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "after": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "references": {
+            "type": "array",
+            "items": {}
+          },
+          "defines": {
+            "type": "array",
+            "items": {}
+          },
+          "uses": {
+            "type": "array",
+            "items": {}
+          }
+        },
+        "required": [
+          "id",
+          "text",
+          "references",
+          "defines",
+          "uses"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "playbook": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "clause_id": {
+            "type": "string"
+          },
+          "literal": {
+            "type": "string"
+          },
+          "required": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "clause_id",
+          "literal",
+          "required"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "before",
+    "after",
+    "playbook"
+  ],
+  "additionalProperties": false
+}
