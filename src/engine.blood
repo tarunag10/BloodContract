@@ -1,0 +1,81 @@
+namespace bloodcontract
+
+pub fn matching(rows: Vec<Clause>, id: str) -> u64 {
+    let count: u64 = 0
+    for row in rows {
+        if row.id == id { count += 1 }
+    }
+    count
+}
+pub fn analyze(input: Input) -> Report {
+    let diagnostics: Vec<Diagnostic> = []
+    let edges: Vec<Edge> = []
+    let changes: Vec<Change> = []
+    let impacted: Vec<str> = []
+    if input.before.len() > 256 || input.after.len() > 256 {
+        diagnostics.push(Diagnostic { code: "input_limit", subject: "input", detail: "At most 256 records per collection are supported" })
+        return Report { schema_version: 1, diagnostics, edges, changes, impacted }
+    }
+    for row in input.before {
+        if row.id.trim().is_empty() || matching(input.before, row.id) != 1 {
+            diagnostics.push(Diagnostic { code: "invalid_before_id", subject: row.id.clone(), detail: "Missing or duplicate clause identifier" })
+        }
+    }
+    for row in input.after {
+        if row.id.trim().is_empty() || matching(input.after, row.id) != 1 {
+            diagnostics.push(Diagnostic { code: "invalid_after_id", subject: row.id.clone(), detail: "Missing or duplicate clause identifier" })
+        }
+        for target in row.references {
+            edges.push(Edge { source: row.id.clone(), target: target.clone() })
+            if matching(input.after, target) != 1 {
+                diagnostics.push(Diagnostic { code: "unresolved_reference", subject: row.id.clone(), detail: target.clone() })
+            }
+        }
+        for term in row.uses {
+            let count: u64 = 0
+            for candidate in input.after {
+                if candidate.defines.contains(term) { count += 1 }
+            }
+            if count != 1 {
+                diagnostics.push(Diagnostic { code: "unresolved_or_ambiguous_term", subject: row.id.clone(), detail: term.clone() })
+            }
+        }
+        if row.text.contains("[TBD]") || row.text.contains("[INSERT]") {
+            diagnostics.push(Diagnostic { code: "placeholder", subject: row.id.clone(), detail: "Explicit unresolved placeholder" })
+        }
+        if matching(input.after, row.id) == 1 && matching(input.before, row.id) == 0 {
+            changes.push(Change { id: row.id.clone(), kind: "added" })
+        }
+        for prior in input.before {
+            if prior.id == row.id && matching(input.before, row.id) == 1 && matching(input.after, row.id) == 1 {
+                if prior.text != row.text || prior.references != row.references || prior.defines != row.defines || prior.uses != row.uses {
+                    changes.push(Change { id: row.id.clone(), kind: "modified" })
+                }
+            }
+        }
+    }
+    for prior in input.before {
+        if matching(input.before, prior.id) == 1 && matching(input.after, prior.id) == 0 {
+            changes.push(Change { id: prior.id.clone(), kind: "removed" })
+        }
+    }
+    for change in changes {
+        if !impacted.contains(change.id) { impacted.push(change.id.clone()) }
+    }
+    // Reverse reachability across explicit references in both versions; bounded by IDs.
+    for _pass in 0..(input.before.len() + input.after.len()) {
+        let previous = impacted.len()
+        for row in input.after {
+            for target in row.references {
+                if impacted.contains(target) && !impacted.contains(row.id) { impacted.push(row.id.clone()) }
+            }
+        }
+        for row in input.before {
+            for target in row.references {
+                if impacted.contains(target) && !impacted.contains(row.id) { impacted.push(row.id.clone()) }
+            }
+        }
+        if impacted.len() == previous { break }
+    }
+    Report { schema_version: 1, diagnostics, edges, changes, impacted }
+}

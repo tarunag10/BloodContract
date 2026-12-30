@@ -1,0 +1,46 @@
+{
+  "before": [
+    {
+      "id": "1",
+      "text": "Liability cap: 100000",
+      "references": [],
+      "defines": [
+        "Cap"
+      ],
+      "uses": []
+    },
+    {
+      "id": "2",
+      "text": "Subject to the Cap",
+      "references": [
+        "1"
+      ],
+      "defines": [],
+      "uses": [
+        "Cap"
+      ]
+    }
+  ],
+  "after": [
+    {
+      "id": "1",
+      "text": "Liability cap: 50000",
+      "references": [],
+      "defines": [
+        "Cap"
+      ],
+      "uses": []
+    },
+    {
+      "id": "2",
+      "text": "Subject to the Cap",
+      "references": [
+        "1"
+      ],
+      "defines": [],
+      "uses": [
+        "Cap"
+      ]
+    }
+  ]
+}

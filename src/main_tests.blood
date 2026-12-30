@@ -1,0 +1,10 @@
+namespace bloodcontract
+
+test "sample JSON round trip" {
+    let output = run_json("{\"before\":[{\"id\":\"1\",\"text\":\"Liability cap: 100000\",\"references\":[],\"defines\":[\"Cap\"],\"uses\":[]},{\"id\":\"2\",\"text\":\"Subject to the Cap\",\"references\":[\"1\"],\"defines\":[],\"uses\":[\"Cap\"]}],\"after\":[{\"id\":\"1\",\"text\":\"Liability cap: 50000\",\"references\":[],\"defines\":[\"Cap\"],\"uses\":[]},{\"id\":\"2\",\"text\":\"Subject to the Cap\",\"references\":[\"1\"],\"defines\":[],\"uses\":[\"Cap\"]}]}")?
+    let report = std.json.decode<Report>(output)?
+    assert report.schema_version == 1
+}
+test "malformed JSON fails rather than guessing" {
+    assert (try run_json("not JSON")).is_err()
+}

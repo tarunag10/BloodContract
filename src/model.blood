@@ -1,0 +1,44 @@
+namespace bloodcontract
+
+@derive(std.Json)
+pub struct Diagnostic {
+    pub code: str
+    pub subject: str
+    pub detail: str
+}
+
+@derive(std.Json)
+pub struct Clause {
+    pub id: str
+    pub text: str
+    pub references: Vec<str>
+    pub defines: Vec<str>
+    pub uses: Vec<str>
+}
+
+@derive(std.Json)
+pub struct Input {
+    pub before: Vec<Clause>
+    pub after: Vec<Clause>
+}
+
+@derive(std.Json)
+pub struct Edge {
+    pub source: str
+    pub target: str
+}
+
+@derive(std.Json)
+pub struct Change {
+    pub id: str
+    pub kind: str
+}
+
+@derive(std.Json)
+pub struct Report {
+    pub schema_version: u64
+    pub diagnostics: Vec<Diagnostic>
+    pub edges: Vec<Edge>
+    pub changes: Vec<Change>
+    pub impacted: Vec<str>
+}

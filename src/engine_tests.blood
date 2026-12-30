@@ -1,0 +1,38 @@
+namespace bloodcontract
+
+fn clause(id: str, text: str, references: Vec<str>) -> Clause {
+    Clause { id: id.clone(), text: text.clone(), references: references.clone(), defines: [], uses: [] }
+}
+test "modified clause reaches indirect dependants" {
+    let before: Vec<Clause> = [clause("1", "old", []), clause("2", "dependent", ["1"]), clause("3", "remote", ["2"])]
+    let after: Vec<Clause> = [clause("1", "new", []), clause("2", "dependent", ["1"]), clause("3", "remote", ["2"])]
+    let result = analyze(Input { before, after })
+    assert result.changes.len() == 1
+    assert result.changes[0].kind == "modified"
+    assert result.edges.len() == 2
+    assert result.impacted.contains("3")
+}
+test "missing reference and placeholder" {
+    let result = analyze(Input { before: [], after: [clause("1", "[TBD]", ["missing"])] })
+    assert result.diagnostics.len() == 2
+}
+test "removed clause affects old references" {
+    let result = analyze(Input { before: [clause("1", "x", []), clause("2", "y", ["1"])], after: [clause("2", "y", [])] })
+    assert result.impacted.contains("2")
+    assert result.changes.len() == 2
+}
+test "identical documents have no changes" {
+    let rows: Vec<Clause> = [clause("1", "same", [])]
+    let result = analyze(Input { before: rows.clone(), after: rows })
+    assert result.changes.is_empty()
+    assert result.impacted.is_empty()
+}
+test "duplicate identifier is ambiguous" {
+    let result = analyze(Input { before: [], after: [clause("1", "x", []), clause("1", "y", [])] })
+    assert result.diagnostics.len() == 2
+    assert result.changes.is_empty()
+}
+test "unknown defined term is flagged" {
+    let result = analyze(Input { before: [], after: [Clause { id: "1", text: "Buyer", references: [], defines: [], uses: ["Buyer"] }] })
+    assert result.diagnostics[0].code == "unresolved_or_ambiguous_term"
+}
