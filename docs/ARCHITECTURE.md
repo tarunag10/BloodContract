@@ -15,3 +15,11 @@ The initial algorithms favour simple auditable comparisons. Pairwise scans and r
 - Reference/definition discovery with source coordinates
 - Obligations, exceptions, precedence and supported conditional logic
 - Clause similarity and financial exposure models
+
+## v0.2 API
+
+- `advanced`: Numbered plain-text clause parsing; explicit clause graph/diff/impact; protected changes; candidate obligations, exceptions/conditions, precedence; unused discovered definitions.
+- `mcp`: local stdio; no network server, no tool-side file access, no credentials.
+- `package.lock`: release-pinned Blood library sources.
+
+Numbered text and exact IDs are not general clause alignment or legal interpretation; definition/reference discovery and candidate labels are heuristic. It does not yet calculate contractual financial exposure, simulate legal outcomes, or identify every drafting defect.

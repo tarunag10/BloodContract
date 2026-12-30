@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$ref": "#/$defs/ReviewInput",
+  "$defs": {
+    "ReviewInput": {
+      "type": "object",
+      "properties": {
+        "before_text": {
+          "type": "string"
+        },
+        "after_text": {
+          "type": "string"
+        },
+        "protected_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "before_text",
+        "after_text",
+        "protected_ids"
+      ]
+    }
+  }
+}
