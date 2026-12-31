@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0
+
+- Toolchain upgraded from Blood 0.0.26 to 0.0.28 (package.lock refreshed to the v0.0.28 pins; no code changes required).
+- CI install script pins the checksum-verified 0.0.28 archives; macOS verification timeout raised to absorb runner queue latency.
+- Docs/README/AGENTS updated to 0.0.28; Dependabot config added for GitHub Actions.
+
 ## 0.3.0
 
 Mutual unique best lexical alignment candidates (including renumbered clauses); original/changed text pairs; exact literal playbook checks; original dependency-impact report. It is not semantic alignment or a legal-risk score. Ambiguous matches remain unmatched. The adapter `scripts/codecounsel_pipeline.py` can run all six native tools from trusted server configuration without network access. Existing client applications must invoke this adapter only after their own tenant policy gates; it is not automatically enabled in ClausePilot.
