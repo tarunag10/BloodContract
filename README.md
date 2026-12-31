@@ -92,6 +92,10 @@ This is an early preview, not a production legal decision system. Inputs are exp
 - [ ] Obligations, exceptions, precedence and supported conditional logic
 - [ ] Clause similarity and financial exposure models
 
+## BloodWorks
+
+Part of the [BloodWorks](https://github.com/tarunag10/BloodWorks) Blood fleet (hub README, catalog and the generated per-repo verification ledger: [docs/FLEET_VERIFICATION.md](https://github.com/tarunag10/BloodWorks/blob/main/docs/FLEET_VERIFICATION.md)).
+
 ## License
 
 MIT. See [LICENSE](LICENSE). This is an independent project, not affiliated with Anomaly.
