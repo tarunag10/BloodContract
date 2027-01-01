@@ -1,4 +1,4 @@
-"""Opt-in local integration for CodeCounsel applications.
+"""Opt-in local integration for client applications.
 Explicit structured inputs; no network, credentials, authorisation or document mutation.
 """
 import argparse,json,pathlib,subprocess,tempfile
